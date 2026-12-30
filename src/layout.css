@@ -1,0 +1,107 @@
+/* Keep the text origin and icon box identical on every navigation row. */
+@media(min-width:1001px){:root{--width:clamp(224px,17.7vw,264px)}}
+#sidebar{padding-inline:clamp(12px,1.23vw,19px);scrollbar-width:thin;overscroll-behavior:contain}
+#sidebar nav{grid-template-columns:minmax(0,1fr);gap:2px;margin-bottom:14px;flex:none}
+#sidebar .navitem{display:flex;justify-content:flex-start;min-width:0;gap:12px;height:clamp(36px,4.72vh,45px);padding:0 12px;line-height:1.24;white-space:nowrap;letter-spacing:-.012em;font-size:.95rem;font-weight:700;transition:color .2s,background-color .22s}
+#sidebar .navitem .ic{width:21px;height:21px;display:block;flex:0 0 21px;stroke-width:1.86}
+#sidebar .navLabel{margin:clamp(9px,1.5vh,18px) 12px 4px;font-size:.7rem;color:#949fb9}
+#sidebar .navitem.active{background:linear-gradient(105deg,#ff8d4d28,#ff8d4d12)}
+#sidebar .navitem .count{margin-left:auto}
+.sideBottom{padding-bottom:max(env(safe-area-inset-bottom),12px)}
+@media(max-height:810px) and (min-width:1001px){
+ #sidebar .sideHead{min-height:62px}
+ #sidebar .navLabel{margin-block:7px 2px}
+ #sidebar nav{margin-bottom:8px}
+ #sidebar .goal{padding:8px 11px;margin:0 0 4px}
+ #sidebar .goal .bar{margin-top:5px}
+ #sidebar .goal svg{max-height:35px;width:37px}
+}
+@media(max-height:720px) and (min-width:1001px){
+ #sidebar .goal .flex{display:none}
+ #sidebar .goal{padding:1px;background:transparent;border:0}
+ #sidebar .goal .bar{margin:0}#sidebar .sideBottom{padding-bottom:5px}
+}
+@media(max-width:1000px){
+ #sidebar{width:min(290px,92vw);padding-inline:18px;box-shadow:10px 0 40px #0004}
+ #sidebar .navitem{height:45px;font-size:1rem}
+ #sidebar .sideHead{min-height:70px}#sidebar .sideLinks .textbtn{min-height:44px}
+ body.menu{overflow:hidden}
+}
+@media(pointer:coarse){#sidebar .navitem{min-height:44px}input[type="search"],#name,#joinName,textarea,select{font-size:1rem}}
+.sideHead .brand{white-space:nowrap}
+#sidebar .brand svg{flex:none}
+.joinTopics .joinPick:nth-child(-n+2):not(.current){background:linear-gradient(110deg,#242945,#1f2438);border-color:#484f6e}
+.joinTopics .joinPick:nth-child(1) .ic{color:#79e2c5}
+.joinTopics .joinPick:nth-child(2) .ic{color:#c7abff}
+.enrollArea:has(.joinTopics) .introTop{margin-bottom:21px}
+.enrollArea:has(.joinTopics) .joinActions{margin-top:14px}
+.enrollArea:has(.joinTopics) p{margin-bottom:14px}
+@media(min-width:741px) and (max-height:880px){
+ .enrollArea:has(.joinTopics){padding-block:21px}
+ .joinTopics{gap:6px}
+ .joinTopics button{min-height:41px;padding-block:8px}
+ .welcomeBackdrop:has(.joinTopics){padding-block:14px}
+}
+@media(max-width:420px){
+ .joinTopics button{font-size:.83rem;overflow-wrap:normal}
+ .joinTopics .ic{width:17px;height:17px}
+ .joinTopics{gap:7px}
+ .enroll .pickPaths button{min-height:48px}
+}
+.hero.phoneArt{background-image:var(--phone-art)}
+.extraRoutes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.launchCard.portal{min-width:0;padding:13px 17px;margin-bottom:19px;background:linear-gradient(110deg,#20263b,#171a26)}
+.launchCard.portal:hover{border-color:#757ea4}
+.launchCard.portal .glyph{width:40px;flex:none}
+.launchCard.portal small{font-size:.87rem}
+#wordMatches{margin:15px 0 4px}
+#wordMatches article{padding:15px 3px;border-bottom:1px solid var(--stroke)}
+#wordMatches h3{font-size:1.04rem;color:#9ee9d7}
+#wordMatches article p{font-size:.98rem;line-height:1.6;margin:6px 0}
+.wordLink{margin-block:12px}
+#page :where(.heading,.between,.actions,.sub,.flex)>div{min-width:0}
+#page .launchGrid .grow{min-width:0;overflow-wrap:break-word}
+#page .launchGrid small{line-height:1.42}
+@media(max-width:700px){
+ .extraRoutes{grid-template-columns:minmax(0,1fr);gap:8px;margin-bottom:15px}
+ .extraRoutes .portal{margin:0}
+ .focusHero .heroCopy{max-width:100%}
+ .focusHero.phoneArt{background-position:86% center}
+ .focusHero .actions{gap:8px;row-gap:9px}
+ .focusHero .actions button{font-size:.9rem;padding-inline:13px;flex-grow:1;justify-content:center}
+ .heroCopy .meta{font-size:.91rem}
+}
+@media(max-width:370px){.focusHero .actions button{padding-inline:9px;font-size:.85rem}}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ body:not(.calm) #sidebar .navitem svg{transition:transform .36s ease}
+ body:not(.calm) #sidebar .navitem:hover svg{transform:translateY(-1.5px)}
+ body:not(.calm) .tracking .glints{transform:translate(var(--drift-x,0),var(--drift-y,0))}
+ body:not(.calm) .glints{transition:transform .85s ease-out}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Preserve one-line search and profile labels when the menu shares the screen. */
+.searchbtn,.searchbtn kbd,.searchbtn span{white-space:nowrap}
+.searchbtn span,.user span:not(.avatar){min-width:0;overflow:hidden;text-overflow:ellipsis}
+header .searchbtn{min-width:0}
+header .stat{flex-shrink:0}
+@media(min-width:701px) and (max-width:1200px){
+ header{gap:13px}header .searchbtn{width:min(35%,290px);gap:8px}
+ header .searchbtn kbd{display:none}
+ header .user{gap:8px}header .user span:not(.avatar){max-width:92px}
+}
+@media(min-width:701px) and (max-width:830px){
+ header .searchbtn{width:30%}
+}
+@media(min-width:1001px) and (max-height:720px){
+ #sidebar .goal .flex{display:flex;font-size:.85rem}
+ #sidebar .goal .flex svg{width:30px}
+ #sidebar .goal .bar{margin-top:7px}
+ #sidebar .goal{padding:5px 11px;margin-bottom:7px}
+}
+@media(min-width:1001px) and (max-height:660px){#sidebar .goal{display:none}}
+@media(max-width:700px){
+ header .searchbtn kbd{display:none}
+ header .stat{min-height:37px}
+}
+

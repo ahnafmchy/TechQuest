@@ -1,0 +1,113 @@
+:root{--campus-art:url("@academy.webp")}
+/* A guided first session, a reading room and simulated desktops. */
+:root{--deep:#10121d;--muter:#c2cbe0;--well:#141725}
+.srOnly{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.portrait{display:inline-block;background-image:url("@crew.webp");background-size:300% 200%}
+.welcomeBackdrop{display:grid;place-items:center;min-height:100vh;min-height:100dvh;background:radial-gradient(ellipse at 9% 76%,#28214c85,transparent 52%),radial-gradient(ellipse at 90% 12%,#132f4f77,transparent 58%),#0a0c14;padding:clamp(16px,3.1vw,56px)}
+main.enroll{padding:0;width:min(1160px,100%);max-width:none;display:grid;grid-template-columns:46fr 54fr;border-radius:27px;overflow:hidden;box-shadow:0 32px 100px #0007,0 0 0 1px #32384b;background:#141723;min-height:clamp(630px,78vh,740px)}
+.academyArt{background:#21193e var(--campus-art) center 54% /cover no-repeat;position:relative}
+.enrollArea{align-items:center;justify-content:center;display:flex;padding:36px clamp(35px,4.5vw,83px);min-width:0}
+.enrollInner{width:100%;max-width:490px}
+.introTop{margin:0 0 clamp(27px,5vh,54px)}
+.introTop .brand{font-size:1.42rem}
+.stepMeter{display:flex;gap:5px;align-items:center}
+.stepMeter span{font-size:.77rem;color:#b5bfd5;margin-right:5px;font-weight:700}
+.stepMeter i{width:20px;height:5px;background:#32384c;border-radius:9px}
+.stepMeter .lit{background:#ff965f}
+.enroll h1{font-size:clamp(1.97rem,2.85vw,2.73rem);letter-spacing:-.052em;line-height:1.14}
+.enroll p{margin:13px 0 24px;color:#b8c1d5;font-size:1.02rem;line-height:1.6}
+.enroll label,.joinLabel{color:#edf0fa;font-weight:700;font-size:.95rem;margin:19px 0 10px}
+#joinName{border-color:#3c435a;border-radius:12px;padding:13px 16px;background:#0d101b;color:white;font-size:1rem}
+#joinName:focus{border-color:var(--accent);outline:3px solid #ff94571a}
+#nameHint{color:var(--danger);margin-top:6px}
+.crew{display:flex;align-items:center;justify-content:space-between;gap:7px}
+.crew .joinPick{display:grid;place-items:center;flex:0 1 65px;min-width:0;aspect-ratio:1;padding:4px;border-radius:50%;outline-offset:2px;border:2px solid transparent}
+.crew .avatar{width:100%;height:100%;outline:0;aspect-ratio:1}
+.crew .current{border-color:var(--orange);background:#ffb15e15}
+.joinPick:hover{transform:translateY(-2px);border-color:#878ba3}
+.joinActions{display:flex;gap:10px;margin-top:31px}
+.joinActions .primary{flex:1;font-size:1rem;justify-content:center;gap:14px;min-height:49px;border-radius:12px}
+.joinActions .soft{width:49px;padding:0}
+.joinRestore{font-size:.91rem;display:flex;align-items:center;gap:6px;color:#aeb9cf;justify-content:center;flex-wrap:wrap;margin:14px 0 0}
+.joinImport{margin:11px auto}
+.privacy{display:flex;gap:7px;justify-content:center;align-items:center;text-align:center;color:#959fb9;font-size:.79rem;margin:20px 0 0}
+.joinRestore+.privacy{margin-top:14px}
+.pickPaths{display:grid;gap:9px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.pickPaths button{min-height:46px;border-radius:12px;border:1px solid #363c50;font-size:.9rem;padding:10px 13px;color:#dce4f5;background:#1c2030;line-height:1.22;overflow-wrap:anywhere}
+.pickPaths button:hover{border-color:#686f90}
+.pickPaths .current{border-color:#ff9457;background:#3a2a26;color:#ffc79f}
+.joinGoal{display:flex;align-items:flex-start;flex-direction:column;gap:3px}
+.joinGoal small,.goalExplain{font-size:.82rem}.goalExplain{margin:15px 0 0}
+@media(max-width:1000px){main.enroll{grid-template-columns:40fr 60fr}.enrollArea{padding:32px}.introTop{margin-bottom:26px}}
+@media(max-width:740px){.welcomeBackdrop{padding:0;background:#141723;display:block}.enrollArea{padding:24px clamp(19px,6vw,42px) 31px}main.enroll{display:flex;flex-direction:column;min-height:100dvh;border-radius:0;box-shadow:none}.academyArt{height:clamp(153px,28vh,295px);background-position:center 36%;mask-image:linear-gradient(black 85%,transparent)}.introTop{margin-bottom:21px}.introTop .brand{font-size:1.22rem}.introTop svg{width:28px;height:28px}.enroll h1{font-size:clamp(1.77rem,7.4vw,2.3rem)}.enroll p{margin:10px 0 17px;font-size:.96rem}.crew{gap:3px}.crew .joinPick{padding:2px}.joinActions{margin-top:24px}.pickPaths button{padding:10px;gap:6px;font-size:.85rem}.stepMeter i{width:14px}.enrollArea{flex:1}.privacy{margin:14px 0 0}.joinRestore{margin-top:11px}}
+@media(max-width:360px){.pickPaths{gap:6px}.pickPaths button{font-size:.79rem;padding:10px 6px}.stepMeter span{display:none}}
+
+
+.navLabel{font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:#8f9ab2;font-weight:bold;margin:16px 15px 5px}
+.sideHead{min-height:78px}.navitem{height:42px}nav{margin-top:0;gap:2px;margin-bottom:25px}
+@media(max-height:790px){.sideHead{min-height:63px}.navitem{height:37px}.navLabel{margin:9px 15px 3px}.goal{margin-bottom:8px}nav{margin-bottom:15px}}
+.welcomeLine{margin-bottom:24px}
+.welcomeLine h1{font-size:1.68rem;overflow-wrap:anywhere}
+.welcomeLine p{margin:5px 0 0;color:#a9b3cc;font-size:.93rem}.welcomeLine .soft{white-space:nowrap}
+.hero h2{font-size:clamp(1.84rem,2.65vw,2.95rem);margin:15px 0;line-height:1.14;letter-spacing:-.05em;text-shadow:0 2px 7px #17142c}
+.hero h2.long{font-size:clamp(1.62rem,2.25vw,2.5rem)}
+.heroCopy .soft{background:#20263ae8;color:#f2f4ff}
+.launchCard .glyph{width:43px}.launchCard{width:100%}.homePicks .launchCard{padding:14px 16px}
+.profileAvatars{gap:14px;flex-wrap:wrap}
+.topicsTop{margin:28px 0 18px}
+.topicsTop input{width:44%;max-width:280px}
+.topicTabs{margin:0}.topicItem{display:flex;align-items:center;gap:10px;padding-right:19px;border-bottom:1px solid var(--stroke)}.topicItem:last-child{border-bottom:none}
+.openRead{flex:1;min-width:0;gap:16px;padding:15px 16px 16px 20px}.studyLink{color:var(--accent);font-size:.85rem;font-weight:bold;display:flex;gap:5px;align-items:center}
+.openRead small{font-size:.79rem;margin-bottom:2px}
+.openRead:hover{background:var(--surface)}
+.lessonNum{width:38px;height:38px;display:grid;place-items:center;flex-shrink:0;font-size:.86rem;font-weight:bold;border:1px solid #3a435d;background:#252c41;color:#cbd7ff;border-radius:13px}
+.lessonNum.seen{color:var(--good);background:#173837;border-color:#325953}
+.quickQuest{font-size:.83rem;font-weight:400;gap:6px;padding:9px 12px;min-height:37px}
+.glyph{display:block;width:52px;max-width:100%;flex-shrink:0;filter:drop-shadow(0 3px 0 #09112166)}
+.readingGrid{display:grid;grid-template-columns:minmax(0,1fr) clamp(266px,26%,350px);gap:clamp(22px,3.5vw,58px);margin-top:23px;align-items:start}
+.readingBody{min-width:0}
+.readingBody h1{margin:14px 0;font-size:clamp(1.85rem,2.6vw,2.6rem);letter-spacing:-.048em}
+.readingBody p,.readingSide p{font-size:1.03rem;line-height:1.72;color:#ccd5e4}
+.readingBody h2{font-size:1.22rem}
+.readingSide{display:grid;gap:15px;min-width:0}
+.readingSide .panel{padding:0;overflow:hidden}
+.previewQuest>div,.readingSide .glossary{padding:21px}
+.previewQuest h2,.glossary h3{margin:11px 0 7px;font-size:1.19rem;letter-spacing:-.025em}
+.previewQuest button{width:100%;margin-top:19px}
+.glossary p{margin:6px 0;font-size:.94rem}.glossary .eyebrow{color:#81ddc2}.glossary h3{overflow-wrap:anywhere}
+.glossary .textbtn{font-size:.84rem;margin-top:8px}
+.lessonMeta{flex-wrap:wrap;font-size:.84rem}.lessonMeta .eyebrow{color:#ffac74}
+.walkthrough{border-radius:18px;border:1px solid #363f59;background:#161f32;background-image:radial-gradient(#8398c622 1px,transparent 1.2px),linear-gradient(118deg,#161b30,#161c2b);background-size:16px 16px,100% 100%;padding:18px 20px 15px;margin:24px 0 28px}
+.walkthrough .eyebrow{color:#a1cfff}
+.stageMap{display:grid;grid-template-columns:minmax(0,1fr) 8% minmax(0,1fr) 8% minmax(0,1fr);align-items:center;gap:0;margin:11px auto 18px;max-width:590px}
+.station{border-radius:14px;flex-direction:column;gap:7px;justify-content:flex-start;align-items:center;text-align:center;font-weight:bold;font-size:.87rem;min-width:0;align-self:stretch;padding-top:9px;color:#c5d0e7}
+.station .glyph{width:70px;max-width:84%}
+.station div{width:min(89px,100%);aspect-ratio:1;display:grid;place-items:center;border-radius:22px;border:2px solid transparent}
+.station span{overflow-wrap:anywhere;width:100%;line-height:1.32}
+.station.now{color:#ffb17e}
+.station.now div{border-color:#ff9b63;background:#332739;box-shadow:0 0 26px #ff854c19}
+.station:hover div{background:#333c56}
+.explainScene{display:flex;align-items:center;gap:14px;border-radius:13px;background:#0c1322ee;padding:13px 9px;min-height:104px}
+.explainScene strong{color:#ffb27f;font-size:.92rem}
+.explainScene p{font-size:.9375rem;line-height:1.52;margin:2px 0}
+.explainScene .iconbtn{background:#232e43}
+.stageMap .wire{height:3px;background:#586587;display:flex;align-items:center;justify-content:flex-end;color:#8697bf;margin-bottom:25px}
+.stageMap .wire .ic{margin-right:-4px}
+.readActions{justify-content:space-between}.nextRead{margin-top:16px}
+.lessonReturn{float:right;margin-left:12px}
+.termList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.termList button{align-items:flex-start;flex-direction:column;gap:6px;padding:17px 20px;line-height:1.5;overflow-wrap:anywhere}
+.termList span{color:#c1cbe0;font-size:.92rem}.termList button:hover{border-color:#7a90b8}
+body.large .readingGrid p{font-size:1.15rem}
+@media(max-width:1140px){.homePicks .launchCard{padding:14px 10px;gap:8px;font-size:.85rem}.homePicks{gap:12px}.homePicks .glyph{width:33px}.homePicks .i-right{display:none}.walkthrough{padding:14px 13px}.station .glyph{width:60px}.station div{width:min(78px,100%)}.readingGrid{gap:20px}.explainScene{gap:9px}}
+@media(max-width:1000px){.readingGrid{grid-template-columns:1fr}.readingSide{grid-template-columns:repeat(2,minmax(0,1fr))}.previewQuest .tile{display:none}}
+@media(max-width:700px){.topicItem{gap:6px;padding-right:10px}.openRead{padding:12px 7px 12px 10px;gap:8px;font-size:.89rem}.lessonNum{width:27px;height:31px;font-size:.76rem;border-radius:9px}.quickQuest{font-size:.78rem;padding:8px}.quickQuest .ic,.studyLink,.welcomeLine button{display:none}.welcomeLine{margin-bottom:16px}.hero h2,.hero h2.long{font-size:1.67rem}.heroCopy .actions{gap:9px}.heroCopy .actions button{font-size:.9rem;padding:10px 13px}.heroCopy .actions .soft{background:#212739f5}.homePicks .launchCard{padding:11px 16px;gap:14px;font-size:.94rem}.homePicks .i-right{display:inline-block}.readingSide,.termList{grid-template-columns:1fr}.station{font-size:.77rem}.explainScene{padding:10px 7px;align-items:center;gap:7px}.explainScene p{font-size:.875rem}.explainScene .iconbtn{min-width:29px}.walkthrough{padding:14px 10px}.stageMap{margin:8px auto 12px}.lessonReturn{font-size:.8rem;margin-left:6px}.readingGrid .readActions button{padding:10px 11px;font-size:.85rem}.readingGrid h1{font-size:1.75rem}.readingBody .standfirst{font-size:1rem}.readingSide .previewQuest{display:none}.moreLesson{margin-top:20px}.readingGrid .glossary{padding:17px}.lessonMeta{gap:8px}}
+
+
+.user .portrait{display:block}
+.pocketTerm{display:none}
+@media(max-width:1000px){.pocketTerm{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 15px;background:#142725;border-left:3px solid var(--good);border-radius:5px 12px 12px 5px}.pocketTerm .textbtn{white-space:nowrap}.pocketTerm strong{font-size:.9rem;color:var(--good)}.pocketTerm p{margin:0;font-size:.92rem}.readingSide .glossary,.readingSide .previewQuest{display:none}.readingSide{display:block}.readingSide:empty{display:none}.readingSide .launchCard{max-width:420px}}
+@media(max-width:500px){.pocketTerm{display:block}.pocketTerm .textbtn{padding:4px 0;margin:4px 0 0}.readingBody h1{overflow-wrap:anywhere}.lessonReturn{font-size:.77rem}.heroCopy{padding:21px 19px}.readingGrid div{min-width:0}.homePicks .glyph{width:37px}.pathHead .actions button{width:100%}.pathHead .grow{width:100%}}
+
+
+.pathPreview{font-size:.91rem;line-height:1.52;color:#c1c9df;margin-top:15px;min-height:3.04em}.pathPreview .textbtn{display:inline;padding:0 2px;font-size:inherit}.pathPreview+.joinActions{margin-top:18px}

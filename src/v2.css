@@ -1,0 +1,157 @@
+/* Workspaces share the course palette. */
+:root{--blue:#8ecaff;--purple:#c2afff}
+.deskgrid,.caseboard{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+.deskgrid{grid-template-columns:minmax(0,1.85fr) minmax(250px,1fr);align-items:stretch}
+.deskTicket{margin:22px 0 18px}
+.deskTicket .between,.caseboard .between{flex-wrap:wrap}
+.deskTicket select{width:auto;max-width:100%}
+.crumb{font-size:.77rem;margin:10px 0}
+#fileContent{font:14px/1.6 var(--mono)}
+.filelist{max-height:420px;overflow:auto}
+.filelist .rowpick{color:#c3ccdc;padding:9px 6px}
+.i-folder{color:var(--gold)}
+.filelist .i-note{color:var(--blue)}
+.terminal.virtual{margin-bottom:14px}
+.virtual .termbar{padding:4px 12px}
+.virtual .termbar .iconbtn{min-height:28px}
+.virtual #output{min-height:88px;max-height:345px;overflow:auto}
+.virtual pre{white-space:pre-wrap;line-height:1.56;overflow-wrap:anywhere}
+.virtual .cmdline{overflow-wrap:anywhere;white-space:pre-wrap}
+.virtual .error{color:var(--danger)}
+.virtual .termInput{flex-wrap:wrap;row-gap:0;padding-block:7px}
+.virtual .termInput b{max-width:100%;overflow-wrap:anywhere;font-size:.8rem}
+.virtual .termInput input{flex:1;min-width:min(230px,100%);padding:5px 0}
+.deskShell .virtual #output{min-height:242px;max-height:388px}
+.caseboard .brief{color:var(--fg);margin:12px 0 23px}
+.caseboard p{font-size:.94rem}
+.evidenceTabs,.choiceRow>div{display:flex;gap:7px;flex-wrap:wrap}
+.evidenceTabs{margin-top:12px}
+.evidenceTabs button{border:1px solid var(--stroke);padding:9px 11px;font-weight:700;font-size:.82rem;border-radius:9px;color:var(--muted)}
+.evidencePane{margin-top:14px;border-radius:13px;overflow:hidden;border:1px solid #31394b;background:#0e1119}
+.evidencePane .between{padding:10px 15px;background:#1e2332;font-size:.84rem;color:#c4cee9}
+.evidencePane pre{border:none;margin:0;min-height:115px;background:transparent;color:#bcddf7}
+.choiceRow{margin:21px 0 0}
+.choiceRow legend{font-size:.92rem;font-weight:bold;margin:0 0 10px;color:#d6ddec}
+.choice,.toggle{padding:10px 13px;font-size:.89rem;border-radius:10px;background:#1c2030;border:1px solid #34394e;line-height:1.4;overflow-wrap:anywhere}
+.choice{flex:1 1 125px;color:#cfd6e7}
+.choice:hover,.toggle:hover,.evidenceTabs button:hover{background:#2b3042}
+button.chosen,.evidenceTabs button.chosen{border-color:#b6764d;background:#3b2c28;color:#ffc39c}
+.choice.chosen .ic{color:var(--accent)}
+.verification,.impact{margin-top:21px;border-top:1px solid var(--stroke);padding-top:19px}
+.verification h3{margin:15px 0}
+.verification .choice{width:100%;margin-bottom:7px}
+.verification .primary{margin-top:10px}
+.impact{color:#ffb7a9}
+.impact p{margin:8px 0}
+.caseboard .notes summary{color:#b5c4df}
+@media(max-width:1050px){.deskgrid{grid-template-columns:minmax(0,1.6fr) minmax(230px,1fr)}}
+@media(max-width:830px){.deskgrid,.caseboard{grid-template-columns:minmax(0,1fr)}.caseboard .panel{max-width:100%}.deskTicket select{width:100%}.deskShell .virtual #output{min-height:145px}.crumb{margin:8px 0}}
+
+
+.simGrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}
+.simGrid fieldset{min-width:0}
+.simToolbar{margin:0 0 12px}
+.simToolbar .flex{gap:20px}
+.simGrid h2,.simGrid h4{margin:14px 0 10px}
+.simGrid h4{font-size:.92rem}
+.simGrid h3{font-size:1.05rem}
+.simControl>h3:not(:first-child){border-top:1px solid var(--stroke);padding-top:20px;margin-top:20px}
+.simGrid p{font-size:.925rem}
+.simGrid .checklist{margin:14px 0;font-size:.87rem}
+.simGrid .toggle{font-size:.85rem;font-weight:700;justify-content:center;white-space:normal;text-align:center;padding:11px 9px;min-height:45px}
+.simGrid .toggle.wide{width:100%;margin-top:7px}
+.simGrid .toggle.chosen,.simGrid .toggle.chosen small{color:#ffc298}
+.simGrid .toggle.chosen .i-ok{color:var(--accent)}
+.simTiles{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:9px;margin:12px 0}
+.simTiles .docPick,.simTiles .nodeBtn,.simTiles .pod,.siteMap .pod{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px 9px;gap:6px}
+.simTiles .docPick span{font-weight:400;color:#ced7ec}
+.simTiles .nodeBtn{padding:19px 7px}
+.nodeBtn .ic,.simTiles .pod .ic,.siteMap .ic{color:var(--blue)}
+.chosen.nodeBtn .ic{color:var(--accent)}
+.chiprow{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chiprow .toggle{padding:6px 9px;font-size:.82rem;min-height:35px}
+.simTable{overflow:auto;margin:17px 0;border:1px solid var(--stroke);border-radius:12px}
+.simTable table{border-collapse:collapse;width:100%;text-align:left;font-size:.86rem;white-space:nowrap}
+.simTable th,.simTable td{padding:12px;border-bottom:1px solid var(--stroke)}
+.simTable thead{background:#242938}
+.simTable tbody tr:last-child>*{border-bottom:0}
+.simTable td code{white-space:pre}
+.simChart{width:100%;display:block;margin:20px 0;max-width:660px}
+.simChart text{font-size:12px;fill:var(--fg);text-anchor:middle;font-family:DM,system-ui}
+.simChart .vizSmall{fill:#adc4e4;font-size:11px}
+.stepper{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:.9rem}
+.stepper b{width:22px;text-align:center}
+.stepper .soft{padding:4px;min-height:33px;min-width:33px}
+.lane,.siteMap{display:flex;gap:5px;margin:14px 0;min-height:71px;border-radius:12px;align-items:stretch;padding:4px;background:#10141d;max-width:100%;overflow:auto}
+.lane div,.pod,.simMetric{padding:14px 9px;background:#232736;border-radius:10px;display:grid;place-items:center;font-size:.86rem;flex:1;text-align:center;min-width:0;overflow-wrap:anywhere}
+.siteMap{align-items:center;gap:17px;padding:16px}
+.simGrid .green{background:#183b38;color:#8ff2d0}
+.simGrid .red{background:#41242d;color:#ffa696}
+.simGrid .green small,.simGrid .red small{color:inherit}
+.simMetric strong{font-size:1.1rem}
+.trace{border-top:1px solid var(--stroke);padding-top:10px;margin-top:15px}
+.trace small{margin:6px 0}
+.simGrid .wire{max-height:435px;overflow-y:auto}
+.simGrid .wire pre{font-size:.78rem}
+.queueBars{display:flex;gap:2%;text-align:center;align-items:end;margin:18px 0 10px}
+.queueBars div{flex:1;min-width:0}
+.queueBars b{display:block;background:#445881;border-radius:4px 4px 0 0;margin:5px 0}
+.queueBars small{font-size:.75rem}
+.queueBars .peak b{background:var(--accent)}
+.pathSim{border:1px solid #3f455c;background:#1d2232;margin-top:16px;border-radius:13px}
+.pathSim .ic{color:var(--accent)}
+.labtabs button{min-height:39px}
+.labtabs .soft{margin-left:auto;color:var(--fg)}
+.simGrid button:disabled{opacity:.85}
+@media(max-width:820px){.simGrid{grid-template-columns:minmax(0,1fr)}.labtabs .soft{margin-left:0}.simGrid .checklist{margin:10px 0}.simGrid .toggle{padding:10px 6px}.simTiles{gap:6px}}
+@media(max-width:450px){.simModel .simTiles[style*="--cols:3"]{grid-template-columns:repeat(2,minmax(0,1fr))}.simGrid .netmap{min-width:400px}.simModel fieldset{overflow:auto}.simToolbar .flex{gap:10px}.labtabs button{font-size:.8rem;padding:7px 9px}.simTiles .toggle{font-size:.83rem}.simMetric strong{font-size:.95rem}}
+
+
+.planGrid{display:grid;gap:20px;align-items:start;grid-template-columns:minmax(320px,2fr) minmax(0,3fr);margin-top:24px}
+.rotations .between{margin:19px 0 9px;font-size:.91rem}
+.weekGrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.weekBtn{min-width:0;justify-content:center;border:1px solid #34394e;background:#202433;border-radius:8px;min-height:35px;font-size:.85rem}
+.weekBtn:hover{border-color:var(--accent)}
+.weekBtn.recorded{background:#14332f;color:var(--good)}
+.planContent h2{margin:10px 0}
+.weeklyPrompt{color:#d5dcee;margin-bottom:23px}
+.weekRows{margin:12px 0}
+.weekRows .qrow{padding:12px 0;font-size:.9rem;gap:10px}
+.weekRows .qmark{display:none}
+.weekRows small{font-size:.8rem}
+.launchGrid{margin-top:20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.launchCard{border-radius:13px;padding:16px 18px;gap:13px;background:#181c29;border:1px solid var(--stroke);font-size:.94rem;line-height:1.48}
+.launchCard>.ic:first-child{color:var(--accent)}
+.launchCard:nth-child(2)>.ic:first-child{color:var(--good)}
+.launchCard:nth-child(3)>.ic:first-child{color:var(--blue)}
+.launchCard small{font-size:.8rem}
+.launchCard .i-right{color:var(--muted)}
+.launchCard:hover{background:var(--surface);border-color:#40475c}
+nav{gap:3px;margin-top:5px}
+.navitem{height:45px}
+@media(max-width:1200px){.launchGrid{gap:15px}.launchCard{padding:14px 12px;gap:9px}}
+@media(max-width:880px){.planGrid{display:flex;flex-direction:column-reverse}.planGrid section{width:100%}.launchCard .i-right{display:none}.launchCard{font-size:.875rem}.launchCard small{font-size:.76rem}}
+@media(max-width:700px){.launchGrid{grid-template-columns:1fr;gap:10px}.launchCard .i-right{display:block}.weekGrid{gap:4px}}
+@media(max-height:785px){.sideHead{min-height:77px}.navitem{height:41px}nav{margin-bottom:18px}.goal{margin-bottom:12px}.sideBottom{padding-bottom:12px}}
+
+
+.shiftHeading{flex-wrap:wrap;gap:12px;margin:16px 0}
+.shiftQueue{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:20px 0 12px}
+.shiftItem{border:1px solid var(--stroke);border-radius:13px;padding:16px;flex-direction:column;align-items:stretch;justify-content:flex-start;background:var(--surface);gap:8px;line-height:1.45}
+.shiftItem:hover{border-color:var(--accent)}
+.shiftItem .between{font-size:.82rem}
+.shiftItem small{font-size:.8rem;color:#abbad0}
+.shiftItem.chosen small{color:#f8c8a8}
+.shiftQueue~#lab,.shiftRecap{margin-top:18px}
+.shiftRecap h2{margin:10px 0 12px}
+.shiftChoices{grid-template-columns:repeat(2,minmax(0,1fr));margin:20px 0}
+@media(max-width:720px){.shiftQueue{grid-template-columns:1fr;gap:7px}.shiftItem{padding:9px 14px;gap:3px;font-size:.9rem}.shiftChoices{display:flex;flex-wrap:wrap}}
+
+#deskExplorer>.between,#deskExplorer>.between>.flex{gap:6px;flex-wrap:wrap}
+#deskExplorer .textbtn{min-height:36px}
+#deskExplorer .rowpick{min-height:40px}
+.milestone,.shiftRecap,.caseboard,.planContent{scroll-margin-top:90px}
+body.large .caseboard p,body.large .caseboard button,body.large .shiftRecap p,body.large .simGrid p,body.large .toggle{font-size:1.09rem}
+.shiftQueue button b{overflow-wrap:anywhere}
+.shiftChoices{--cols:2}
+@media(max-width:650px){.caseboard fieldset{min-inline-size:0}.caseboard .evidenceTabs button{max-width:100%;overflow-wrap:anywhere}.evidencePane strong{overflow-wrap:anywhere}.caseboard .choiceRow>div{flex-direction:column}.caseboard .choiceRow button{flex:0 0 auto;min-height:42px}.virtual .termInput input{font-size:16px}.shiftHeading h1{font-size:1.65rem}.shiftChoices button{flex:1 1 125px}}

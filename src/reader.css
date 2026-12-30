@@ -1,0 +1,73 @@
+.shelfTools{margin:22px 0}.shelfTools input{max-width:min(300px,52%)}.shelfTools small{display:flex;gap:8px;align-items:center}
+.shelves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+button.panel.bookCover{padding:0;flex-direction:column;align-items:stretch;gap:0;overflow:hidden}
+.bookCopy{padding:19px 20px 15px;flex:1;display:flex;flex-direction:column;gap:8px}
+.bookCopy h2{font-size:clamp(1.13rem,1.52vw,1.42rem);line-height:1.23;letter-spacing:-.025em}
+.bookCopy small{font-weight:700}.bookCopy .between{margin-top:auto;padding-top:11px;color:#bac4d9;font-size:.87rem}
+.bookCover:hover,.fieldJump:hover{border-color:#616e8b}
+.fieldJump{margin:20px 0 18px;background:#18202f;border-color:#2d4056}
+.fieldJump small{color:#91d5c3;margin-bottom:3px}
+.chapterBack button{text-align:left}.chapterBack button:last-child{text-align:right}
+.chapterHero.panel{display:flex;align-items:center;justify-content:space-between;overflow:hidden;background:#161b29;position:relative;padding:0}
+.chapterHero>div{padding:clamp(22px,2.15vw,38px);width:63%;z-index:1}
+.chapterHero h1{margin-top:10px;font-size:clamp(1.7rem,2.55vw,2.5rem);line-height:1.14}
+.chapterHero .tile{align-self:stretch;width:42%;aspect-ratio:auto;position:absolute;top:0;bottom:0;right:0;mask-image:linear-gradient(90deg,transparent,black 45%)}
+.chapterHero .atlas{width:auto;min-width:200%;height:300%;aspect-ratio:1.6}
+.chapterHero .atlas[style^="left:-100"]{left:auto!important;right:0}
+.chapterHero p{margin:12px 0 0;max-width:58ch;color:#c3cfe4}
+.readerTabs{display:flex;align-items:center;gap:24px;border-bottom:1px solid var(--stroke);margin:10px 0 26px}
+.readerTabs button{color:#b3bdd2;padding:13px 4px 15px;gap:9px;font-size:1rem;border-bottom:3px solid transparent;font-weight:bold}
+.readerTabs button[aria-current]{border-bottom-color:var(--accent);color:#ffaf78}
+.readerTabs span,.tourChoices b,.chapterNav span{font-weight:bold;display:grid;place-items:center;border-radius:50%;font-size:.84rem;background:#252a3b;width:26px;height:26px;flex-shrink:0}
+.readerTabs button[aria-current] span,.tourChoices [aria-pressed=true] b{background:#54311f;color:#ffb583}
+.readerTabs span:has(svg){background:#123a35;color:#7ae6bf}
+.guideReading,.tourPanel,.practiceSpread{display:grid;grid-template-columns:minmax(0,1fr) minmax(275px,30%);gap:clamp(22px,3vw,50px);align-items:start}
+.chapterCopy{max-width:70ch}.chapterCopy h2,.practiceSpread h2{font-size:1.36rem;margin-bottom:9px}
+.chapterCopy section{scroll-margin:30px;margin:0 0 28px}
+.chapterCopy section:focus{outline:0}.chapterCopy section:focus h2{color:#ffad76}
+.chapterCopy p,.practiceSpread p{font-size:1.045rem;line-height:1.78;color:#cbd4e5}
+body.large :is(.chapterCopy,.practiceSpread,.tourPanel,.chapterHero) p{font-size:1.18rem}
+.moreSource,.sourceLine .ref{display:inline-flex;gap:9px;justify-content:flex-start;align-items:center;font-size:.92rem;line-height:1.5;color:#a4c9ff}
+.moreSource:hover,.sourceLine .ref:hover{text-decoration:underline}.sourceLine{margin:17px 0}
+.chapterIndex{position:sticky;top:18px;padding:20px;max-height:calc(100dvh - 36px);overflow:auto}
+.chapterIndex .eyebrow{margin-bottom:10px}
+.chapterNav{display:flex;padding:11px 0;width:100%;color:#c2cbe0;font-size:.89rem;line-height:1.42}
+.chapterNav span{font-size:.77rem;width:23px;height:23px}.chapterNav:hover{color:white}
+.miniPhoto{margin-top:15px;width:100%;flex-direction:column;align-items:stretch;text-align:center;background:#242e45;border:1px solid #3a475c;padding:10px;border-radius:11px;font-weight:700;font-size:.88rem}
+.miniPhoto img{border-radius:7px;width:100%}
+.miniPhoto:hover{background:#2c3753}
+.tourPanel{gap:24px}
+.tourPhoto{min-width:0;background:#131622;border-radius:16px;border:1px solid #303749;padding:11px}
+.tourPhoto .between{margin:7px 6px 0}.tourPhoto .textbtn{font-size:.86rem;white-space:nowrap}
+.bookPhoto{display:block;width:100%;overflow:hidden;position:relative;border-radius:12px}
+button.bookPhoto{cursor:zoom-in}.bookPhoto img{width:100%;display:block}
+.spotFrame{position:absolute;pointer-events:none;box-shadow:0 0 0 150vmax #090b176e,0 0 0 3px #ffae64;border-radius:8px;transition:top .32s,left .32s,width .32s,height .32s}
+.tourChoices{margin:14px 0 22px;display:grid;gap:8px}
+.tourChoices button{border:1px solid var(--stroke);border-radius:12px;background:var(--panel);padding:11px 12px;font-weight:bold;font-size:.93rem;color:#bac3d6}
+.tourChoices [aria-pressed=true]{color:#ffbf91;border-color:#b66d4a;background:#2c2122}
+.tourBlurb p{margin:6px 0 16px}
+#modal.wideView{max-width:min(1110px,96vw);max-height:96dvh}.panPhoto{overflow:auto;max-height:63dvh;border-radius:12px}
+.panPhoto .bookPhoto{min-width:1024px}
+.panHint{display:none}
+.labPrompt .eyebrow{margin-bottom:12px}.labPrompt small{margin-top:14px}
+.transfer{margin-top:18px}.transfer details[open] summary{color:#ffb186}
+.practiceSpread aside button{margin-bottom:12px}.practiceSpread aside small{margin-bottom:4px}
+.practiceSpread{grid-template-columns:minmax(0,1.6fr) minmax(265px,1fr)}
+@media(max-width:1140px){.shelves{gap:13px}.bookCopy{padding:16px}.chapterHero.panel:not(.rows){padding:0}.panHint{margin-top:8px;display:block}}
+@media(max-width:900px){.shelves{grid-template-columns:repeat(2,minmax(0,1fr))}.tourPanel{grid-template-columns:1fr;gap:14px}.tourChoices{grid-template-columns:repeat(3,minmax(0,1fr));margin:10px 0 14px}.tourNotes .eyebrow{display:none}.tourChoices button{font-size:.875rem;padding:9px}.guideReading{grid-template-columns:minmax(0,1fr) 240px}}
+@media(max-width:700px){
+ .guideReading,.practiceSpread{display:block}.chapterIndex{position:static;margin-top:28px;max-height:none}.miniPhoto img{display:none}
+ .chapterHero.panel{flex-direction:column-reverse}.chapterHero .tile{position:relative;width:100%;aspect-ratio:3.1;mask-image:linear-gradient(black 62%,transparent)}
+ .chapterHero .atlas{width:200%;height:300%}.chapterHero>div{width:100%;padding:4px 19px 19px}
+ .chapterHero h1{font-size:1.55rem}.chapterHero p,.chapterCopy p,.practiceSpread p{font-size:1rem}
+ .readerTabs{gap:3px;justify-content:space-between;margin:6px 0 20px}.readerTabs button{font-size:.925rem;gap:6px}
+ .readerTabs span{width:22px;height:22px}
+ .practiceSpread aside{margin-top:23px}.chapterCopy h2{font-size:1.24rem}
+ .tourChoices button{flex-direction:column;text-align:center;font-size:.82rem;padding:8px 5px;gap:6px;overflow-wrap:anywhere;line-height:1.3}
+ .tourPhoto{padding:7px}.tourPhoto .between small{font-size:.78rem}
+}
+@media(max-width:520px){
+ .shelves{grid-template-columns:1fr}.bookCover .tile{aspect-ratio:2.95}.bookCopy h2{font-size:1.24rem}.bookCopy{padding:15px 17px}
+ .chapterBack button{font-size:.84rem}.shelfTools{gap:5px}.shelfTools small{line-height:1.3}
+}
+@media(max-width:365px){.readerTabs button{font-size:.845rem;gap:4px;padding:13px 1px}.readerTabs span{width:20px;height:20px}.tourChoices{grid-template-columns:1fr}.tourChoices button{flex-direction:row;text-align:left}}

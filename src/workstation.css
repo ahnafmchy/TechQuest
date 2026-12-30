@@ -1,0 +1,187 @@
+/* The desktop is contained in its own screen. Each OS has its own wallpaper
+   and dock. App controls still use native, keyboard-accessible form inputs. */
+.wallpaper{position:absolute;inset:0;z-index:-1;background:url("@worlds.webp") center calc(var(--world) * 50%)/100% 300% no-repeat}
+.pcList{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.heading.between>.soft{white-space:nowrap}.pcList .panel{padding:0;overflow:hidden}
+.pcPoster{isolation:isolate;position:relative;display:flex;align-items:flex-end;aspect-ratio:2;border-bottom:1px solid var(--stroke)}
+.pcPoster span{display:flex;align-items:center;gap:8px;margin:16px;background:#141727ea;border-radius:9px;font-size:.9rem;font-weight:bold;padding:6px 11px;box-shadow:0 3px 6px #070b1655}
+.pcName{padding:19px 19px 8px}
+.pcName .between{margin-bottom:10px}.pcName small{white-space:nowrap}
+.pcName h2{font-size:1.16rem}
+.pcLink{width:100%;padding:15px 0;border-top:1px solid var(--stroke);font-size:.93rem}
+.pcLink .glyph{width:35px}.pcLink .ic{color:var(--muted)}.pcLink:hover{color:var(--accent)}
+.pcLink small{font-size:.76rem;margin-top:3px}
+.vmExplainer{margin-top:20px}.vmExplainer p{margin-bottom:0}
+.pcHeading{margin:8px 0 22px;flex-wrap:wrap}.pcHeading h1{font-size:1.8rem}
+.pcGrid{display:grid;grid-template-columns:minmax(0,1fr) clamp(244px,27%,326px);gap:17px;align-items:start}
+.pcFrame{position:relative;overflow:hidden;isolation:isolate;min-width:0;border:1px solid #545f7b;border-radius:17px;height:clamp(537px,68vh,730px);display:grid;grid-template-rows:31px minmax(0,1fr) 80px}
+.pcFrame .wallpaper{background-size:cover;inset:0;aspect-ratio:2;min-width:100%;min-height:100%;width:auto;left:50%;transform:translateX(-50%);background-size:100% 300%}
+.pcSystem,.pcDock{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:.77rem;padding:0 16px;background:#121729ed;backdrop-filter:blur(12px)}
+.pcSystem strong,.pcSystem span{display:flex;align-items:center;gap:7px}
+.pcDock{justify-content:center;gap:7px;border-top:1px solid #65758a66;padding:6px 8px}
+.pcDock button{flex-direction:column;align-items:center;justify-content:center;gap:2px;flex:1;min-width:0;max-width:69px;padding:4px;min-height:58px;border:1px solid transparent;border-radius:10px}
+.pcDock .glyph{width:35px}
+.pcDock small{font-size:.72rem;color:#dde5fa}
+.pcDock .active,.pcDock button:hover{background:#b1cfff20;border-color:#c7dbff33}
+.pcDock button.active small{color:white;font-weight:bold}
+.pcDock button:hover .glyph{transform:translateY(-3px)}
+.pcFrame.mac .pcDock{border-radius:20px;justify-self:center;padding:3px 10px;align-self:start;border:1px solid #f6f9ff47;background:#16162fcb}
+.pcFrame.mac .pcDock button{min-width:55px}
+.pcFrame.mac .titleBar{flex-direction:row-reverse}.mac .titleBar>div{flex-direction:row-reverse;gap:5px}
+.mac .titleBar button{border-radius:50%;width:18px;height:18px;font-size:.76rem;background:#ffc46c;color:#6e4520}
+.mac .titleBar .windowBtn:nth-child(2){background:#82d498;color:#185830}.mac .titleBar .closeWin{background:#ff8582;color:#912d34}
+.pcFrame.linux{grid-template-rows:30px minmax(0,1fr);grid-template-columns:72px 1fr}
+.linux .pcSystem{grid-column:1/-1}
+.linux .pcDock{flex-direction:column;grid-row:2;grid-column:1;gap:10px;background:#101624e0}
+.linux .pcSpace{grid-column:2;grid-row:2}.linux .pcDock button{width:100%;max-height:65px}
+.pcSpace{position:relative;display:grid;place-items:center;overflow:hidden;min-width:0}
+.pcWindow{position:absolute;display:flex;flex-direction:column;width:min(85%,575px);min-width:0;height:84%;max-height:475px;transform:translate(var(--px),var(--py));box-shadow:0 12px 42px #02091d80,0 2px 3px #080d1a55;border:1px solid #59607a;border-radius:12px;background:#161c2bf9;overflow:hidden;backdrop-filter:blur(17px)}
+.pcWindow.maximized{width:100%;height:100%;border-radius:0;max-height:none}
+.pcWindow[hidden]{display:none}
+.titleBar{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:39px;flex-shrink:0;background:#252e43;padding:0 13px;font-size:.82rem;cursor:grab;user-select:none;touch-action:none}
+.titleBar:active{cursor:grabbing}.titleBar>div{display:flex}
+.windowBtn{color:#d9e0ef;justify-content:center;align-items:center;width:29px;height:29px;border-radius:5px;font-size:1.2rem}.windowBtn:hover{color:white;background:#485673}.closeWin:hover{background:#9a4951}
+.vmContent{flex:1;overflow:auto;padding:clamp(16px,1.85vw,28px);scrollbar-width:thin}
+.vmContent h2{font-size:1.18rem;letter-spacing:-.015em}
+.vmContent p,.pcTicket p{font-size:.94rem;color:#c1cce3;line-height:1.55}
+.vmContent .virtual #output{min-height:90px;max-height:148px}
+.vmContent .actions{margin-top:15px;gap:8px}
+.vmContent .actions button,.vmContent>.soft,.pcTicket .primary{font-size:.85rem;padding:9px 13px;min-height:38px}
+.pcTicket{padding:20px}.pcSteps{margin:19px 0 14px}
+.pcSteps button{display:flex;padding:11px 0;width:100%;border-top:1px solid var(--stroke);font-weight:bold;color:#c8cfe3;font-size:.86rem}
+.pcSteps button span{display:grid;place-items:center;width:23px;height:23px;flex-shrink:0;border-radius:6px;background:#292e40;font-size:.7rem}
+.pcSteps button:hover,.pcSteps button.active{color:var(--accent)}
+.pcTicket .primary{width:100%;margin-bottom:13px}
+.pcTicket .textbtn{font-size:.86rem;display:flex}
+.pcTicket .pcHint{font-size:.86rem;margin:6px 0 10px;color:#fbd39a}
+.messageSender,.appHeader{display:flex;align-items:center;gap:13px;margin-bottom:17px;font-size:.94rem}
+.messageSender{padding-bottom:14px;border-bottom:1px solid #3a4256}
+.appHeader .glyph{width:40px}
+.logWindow{display:grid;gap:8px}.logWindow div{display:flex;gap:12px;color:#d0dcf1;font-size:.87rem;overflow-wrap:anywhere;border-bottom:1px solid #2a3146;padding-bottom:9px}
+.logWindow b{color:#88deb8;white-space:nowrap;font: .8rem/1.65 var(--mono)}
+.setRow{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #30374c;padding:12px 0;gap:12px;font-size:.88rem}
+.setRow strong{overflow-wrap:anywhere;min-width:0}
+.setRow select{max-width:59%;padding:7px;font-size:.87rem}
+.pcSwitch{background:#404865;border-radius:24px;display:flex;align-items:center;justify-content:space-between;font-size:.8rem;padding:4px 8px 4px 4px;gap:6px;width:61px;flex-shrink:0;font-weight:bold}
+.pcSwitch span{height:21px;width:21px;border-radius:50%;background:white}
+.pcSwitch[aria-checked=true]{background:#1a8f7c;flex-direction:row-reverse;padding:4px 4px 4px 8px}
+.pcInfo{font-size:.82rem!important;color:#99adcf!important}
+.soundMeter{display:flex;gap:3px}.soundMeter i{background:#3c455b;width:6px;height:19px;border-radius:1px}.soundMeter .playing{background:#62d6a2}
+.testUrl{display:flex;align-items:center;gap:7px;padding:8px 11px;background:#0b101d;overflow-wrap:anywhere;border-radius:7px;font-size:.8rem;color:#bbcbeb;margin-bottom:18px}.testLine{display:flex;align-items:center;gap:9px;font-size:.87rem;margin-bottom:7px}
+@media(max-width:1150px){.pcGrid{grid-template-columns:1fr}.pcTicket .pcSteps{display:flex;gap:15px;flex-wrap:wrap}.pcSteps button{width:auto;flex-grow:1}.pcTicket .primary{width:auto}.pcTicket .textbtn{display:inline-flex;margin-right:12px}.pcList{gap:12px}.pcName{padding:14px 13px 6px}.pcLink .glyph{width:28px}}
+@media(max-width:1000px){.pcList{grid-template-columns:1fr}.computerCard{display:grid;grid-template-columns:36% 1fr}.pcPoster{aspect-ratio:auto;overflow:hidden}.pcPoster .wallpaper{width:auto;height:100%;aspect-ratio:2;left:50%;transform:translateX(-50%)}.pcName h2{font-size:1.05rem}.pcLink{padding:9px 0}}
+@media(max-width:670px){.pcHeading h1{font-size:1.43rem}.heading.between{flex-wrap:wrap}.pcHeading{margin-bottom:14px}.pcFrame,.pcFrame.linux{display:grid;grid-template-columns:100%;grid-template-rows:30px minmax(0,1fr) 72px;height:clamp(530px,73vh,650px)}.linux .pcSpace,.linux .pcDock{grid-column:auto;grid-row:auto}.pcFrame .pcDock,.pcFrame.mac .pcDock{flex-direction:row;gap:2px;justify-self:stretch;padding:4px;border-radius:0;align-self:stretch}.pcFrame .pcDock button,.pcFrame.mac .pcDock button{width:auto;min-width:0;padding:1px}.pcDock .glyph{width:30px}.pcDock small{font-size:.64rem}.pcSystem{font-size:.7rem;padding:0 10px}.pcWindow{width:95%;height:91%}.pcFrame .wallpaper{width:auto;height:100%;min-width:0}.vmContent{padding:14px}.pcSteps button{min-width:100%}.pcTicket .pcSteps{display:block}.pcTicket .primary{width:100%}.setRow{font-size:.82rem}.setRow select{font-size:.84rem}.pcList{gap:16px}.computerCard{display:block}.pcPoster{aspect-ratio:2.85}.pcPoster .wallpaper{width:100%;height:auto;top:50%;transform:translate(-50%,-50%)}.pcLink{padding:11px 0}.pcLink .glyph{width:33px}.appHeader{gap:9px}.vmContent h2{font-size:1.04rem}.appHeader .glyph{width:32px}.pcBack .textbtn{font-size:.82rem}}
+
+
+/* Equipment-specific controls. Keep the full station usable by keyboard
+   and in small touch windows without a second horizontal scrollbar. */
+.pcName h2,.pcLink strong,.pcWindow,.pcWindow *{overflow-wrap:anywhere}
+.vmContent{scroll-padding:12px;container-type:inline-size}
+.pcSpace,.pcDock,.vmContent,.pcWindow,.pcFrame,.pcGrid>.pcTicket{min-width:0}
+.vmContent .appHeader,.pcWindow #deskExplorer>.between,.pcWindow #deskExplorer>.between>.flex{flex-wrap:wrap}
+.pcWindow #deskExplorer>.between>.flex{gap:6px}
+.vmContent>button,.vmContent .actions button,.pcTicket button{max-width:100%;white-space:normal}
+.pcWindow .messageSender small,.vmContent .pcInfo,.vmContent .pcSaved{overflow-wrap:anywhere}
+.pcWindow .appHeader{margin-bottom:14px;gap:10px}
+.pcWindow .appHeader h2{flex:1;font-size:1.08rem}
+.vmContent .pcInfo{font-size:.875rem!important;color:#b8cee8!important;margin-bottom:6px}
+.pcAssist{font-size:.84rem;margin:8px 0}
+.pcAssist summary{cursor:pointer;color:var(--accent);font-weight:700}
+.pcAssist p{font-size:.9rem;line-height:1.55;color:#ffe1b4}
+.pcAssist[open],.pcAssist.expanded{padding:6px 9px;background:#302a28;border-radius:8px}
+.pcChoice,.pcNode .soft,.pcSaved .soft,.pcWindow .setRow select{min-height:40px}
+.pcChoices,.pcColumns,.pcLoad,.pcSaved,.pcFleet,.pcNode{display:flex;align-items:center;gap:8px;font-size:.88rem}
+.pcChoices{align-items:stretch;margin:7px 0 11px;gap:6px}
+.pcChoice{flex:1;min-width:0;gap:4px;flex-direction:column;justify-content:center;font-weight:bold;padding:6px 5px;line-height:1.3;border:1px solid #414963;background:#1d2538;border-radius:9px}
+.pcChoice small{font-weight:400;font-size:.82rem;color:#ced6eb;text-align:center}
+.pcChoice[aria-pressed=true]{color:#ffbf97;background:#362924;border-color:var(--accent)}
+.pcChoice:hover{border-color:#efa97f;background:#2c3547}
+.pcChoice[aria-pressed=true]:hover{background:#433129}
+.pcLoad,.pcSaved,.pcFleet{flex-wrap:wrap;justify-content:space-between}
+.pcSaved{margin:10px 0}
+.vmContent .pcSaved .soft,.pcNode .soft{font-size:.85rem;padding:6px 12px}
+.pcWindow .pcChoices .pcChoice:has(>.ic){flex-direction:row;gap:6px}
+.pcPalette{padding:6px 0;font-size:.875rem}
+.pcProof{display:flex;gap:9px;align-items:center;margin:8px 0;border-radius:8px;padding:10px 12px;font-weight:bold}
+.pcProof i{width:10px;height:10px;background:#e43238;border-radius:50%;flex-shrink:0}
+.pcPalette .pcChoice span{display:grid;place-items:center;color:white;border:1px solid #647491;width:26px;height:26px;border-radius:50%}
+.pcPalette .pcChoice .ic{background:#101523;border-radius:50%;border:1px solid #fff}
+.pcGrant{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 12px;border-bottom:1px solid #353e52;padding:11px 0}
+.pcGrant label{margin:0;font-size:.82rem;color:#bcc9e4}
+.pcGrant select{min-height:40px;font-size:.9rem;margin-top:3px;color:var(--fg);padding:6px}
+.pcGrant>strong,.pcGrant>small{grid-column:1/-1}
+.pcGrant small{font-size:.85rem;color:#b4ddf9}
+.pcKeyPreview{display:grid;grid-template-columns:1fr auto;align-items:center;gap:5px;padding:12px 14px;border-radius:12px;background:linear-gradient(135deg,#2d3154,#1d2541);margin-bottom:9px}
+.pcKeyPreview b{font:700 1.7rem/1.3 var(--mono);color:#a4eed1}
+.pcKeyPreview small{grid-column:1/-1;color:#c7ceed}
+.pcKeys{display:flex;gap:8px;padding-bottom:4px}
+.pcKeys .soft{width:44px;height:42px;color:#11192f;font-size:1.08rem;background:#edf1ff;box-shadow:0 3px 0 #909ac2,0 5px 8px #090c2055}
+.pcKeys .soft:active{transform:translateY(2px);box-shadow:0 1px 0 #909ac2}
+.pcColumns{flex-wrap:wrap;margin:6px 0 12px}
+.pcColumns .pcChoice{flex:0 0 auto;padding:6px 11px;flex-direction:row;gap:7px}
+.pcHowMany{margin-top:8px}
+.pcLoad{margin:7px 0}
+.pcForecast{background:#101828;padding:9px 12px;border-radius:12px}
+.pcForecast>div{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:4px;align-items:end}
+.pcForecast>div>div{display:grid;justify-items:center;gap:5px;font-size:.8rem;color:#c7d5e9}
+.pcForecast i{background:linear-gradient(180deg,#8edfc8,#3d8986);border-radius:5px 5px 2px 2px;width:75%;max-width:44px;min-height:2px}
+.pcForecast>div>div:first-child i{background:#a9bfff}
+.pcFleet{background:#182e3b;border:1px solid #365669;padding:9px 13px;border-radius:10px;margin-bottom:12px}
+.pcFleet small{color:#bddeec}
+.pcNode{border-top:1px solid #37405a;padding:8px 0}
+.pcNode span{width:34px;height:34px;display:grid;place-items:center;border-radius:8px;background:#293247;font-weight:bold}
+.pcNode b{display:flex;align-items:center;gap:5px}
+body.large .vmContent p,body.large .pcTicket p,body.large .vmContent .setRow{font-size:1.05rem}
+@container(max-width:355px){
+ .pcWindow .setRow:has(select){flex-direction:column;align-items:stretch;gap:6px}
+ .pcWindow .setRow select{max-width:100%}
+ .pcWindow .logWindow div{flex-wrap:wrap;gap:4px 8px}
+ .pcWindow .appHeader{gap:8px}
+ .pcWindow .appHeader .glyph{width:29px}
+ .pcWindow .pcPalette .between{flex-wrap:wrap;gap:4px}
+ .pcGrant{column-gap:6px}
+ .pcWindow .pcChoice{font-size:.83rem}
+ .pcChoice small{font-size:.78rem}
+ .pcWindow .pcHowMany .pcChoices{gap:3px}
+ .pcWindow .pcHowMany .pcChoice{padding-inline:0}
+ .pcWindow .setRow .soundMeter i{width:4px}
+ .pcWindow .virtual .termbar span{font-size:.74rem}
+ .pcWindow .virtual .termbar{gap:4px}
+ .vmContent .pcNode .soft{padding:6px 8px}
+}
+@media(max-width:670px),(pointer:coarse){
+ .pcDock small{font-size:.72rem}
+ .pcDock .glyph{width:28px}
+ .pcWindow .windowBtn,.mac .titleBar .windowBtn{width:28px;height:28px}
+ .pcWindow .titleBar>div{gap:5px}
+ .pcSwitch{min-height:36px}
+ .vmContent .actions button,.pcChoices .pcChoice,.pcNode .soft,.pcColumns .pcChoice,.pcSaved .soft{min-height:44px}
+ .pcWindow .setRow select,.pcGrant select{font-size:1rem;min-height:44px}
+ .pcWindow .titleBar{padding:0 9px}
+ .pcBack .textbtn{font-size:.85rem}
+ .pcWindow .vmContent{padding:12px}
+}
+@media(max-width:375px){
+ .pcFrame .pcDock button small{font-size:.695rem}
+ .pcGrid{grid-template-columns:minmax(0,1fr)}
+ .pcBack{flex-wrap:wrap;column-gap:7px}
+ .pcBack .textbtn{gap:5px}
+ .pcSystem{gap:7px}
+ .pcSystem strong,.pcSystem span{gap:4px}
+}
+
+
+.pcBrief{display:none}
+@media(max-width:1150px){.pcBrief{display:block;margin:0 0 12px}}
+.pcWindow .pcAssist summary{padding:4px;min-height:30px}
+.pcWindow .appHeader .textbtn{min-height:36px}
+.pcWindow .vmContent:focus-visible{outline:2px solid #ffc095;outline-offset:-3px}
+.pcWindow .pcChoice:focus-visible{outline:2px solid #ffcf94;outline-offset:2px}
+@media(prefers-reduced-motion:no-preference){
+ body:not(.calm) .pcDock .glyph{transition:transform .24s ease-out}
+ body:not(.calm) .pcChoice:hover{transform:translateY(-1px)}
+ body:not(.calm) .pcLink .glyph{transition:transform .24s ease-out}
+ body:not(.calm) .pcLink:hover .glyph{transform:scale(1.06) rotate(-4deg)}
+}
+@media(prefers-reduced-motion:reduce){.pcDock button:hover .glyph{transform:none}}
+body.calm .pcDock button:hover .glyph{transform:none}

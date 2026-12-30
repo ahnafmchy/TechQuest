@@ -1,0 +1,56 @@
+/* Keep help next to the task, even on narrow screens. */
+.coachPanel{
+  margin:15px 0;
+  border:1px solid #394467;
+  border-radius:13px;
+  background:linear-gradient(115deg,#242c46,#1b2032);
+  color:#e8edff;
+  scroll-margin-block:94px 18px
+}
+.coachBar,.coachLinks{display:flex;align-items:center;flex-wrap:wrap;gap:0 12px}
+.coachBar{padding:1px 13px 1px 9px;justify-content:space-between}
+.coachBar [data-act="hint"]{min-height:44px;font-size:.92rem;font-weight:bold;gap:7px;line-height:1.4;color:#e6eaff}
+.coachBar .avatar.portrait{display:block;width:29px;height:29px;border-radius:50%;outline:none;flex-shrink:0}
+.coachBar small{font-size:.81rem;color:#bdc6e2}
+.coachBar small:only-child{margin-left:0}
+.coachBar .textbtn,.coachLinks .textbtn,.coachRetry{font-size:.89rem;min-height:40px;color:#c7cee6}
+.coachBar [data-act="hint"]:hover,.coachLinks .textbtn:hover,.coachBar .textbtn:hover,.coachRetry:hover{color:white}
+.coachLinks .accent{color:#ffb685}
+.coachLinks .coachJump,.textbtn.coachRetry{color:#9edaff}
+.coachCopy{border-top:1px solid #394467;padding:13px 15px 7px}
+.coachCopy strong,.coachCopy b{color:#dbe5ff;font-size:.96rem}
+#lab .coachCopy p{color:#d5dcf3;margin:5px 0;font-size:.94rem;line-height:1.58}
+#lab .coachCopy small{color:#bfcaea;font-size:.835rem;margin:3px 0 7px}
+.coachClue{margin-top:12px;border-left:3px solid #baa3ff;padding-left:12px}
+.coachClue b{color:#d5c7fc}
+.coachAnswer{border-top:1px solid #394467;padding-top:10px;margin-top:4px}
+.coachAnswer pre{margin:6px 0;max-height:260px;white-space:pre-wrap}
+.coachLinks{justify-content:space-between;gap:1px 12px}
+#lab #results,#lab .verification,#lab .impact,#lab button,#lab select,#lab input,#lab textarea,#lab .evidencePane pre{scroll-margin-block:94px 18px}
+#lab .verification:focus-visible,#lab .impact:focus-visible,#lab #results:focus-visible{outline:2px solid #8ecaff;outline-offset:5px}
+#lab .move .iconbtn{width:38px;min-height:38px;border:1px solid #3c435a;background:#232a3e;color:#d8ddf4}
+#lab .move .iconbtn:hover{background:#353f5b}
+#lab .checks{line-height:1.52;font-size:.92rem}
+#lab .caseboard .choice{min-width:0}
+#lab .caseboard fieldset{min-width:0}
+#lab .evidenceTabs button{min-height:40px;font-size:.88rem}
+body.large #lab .coachCopy p,body.large .coachBar [data-act="hint"],body.large .coachLinks .textbtn,body.large #lab .checks{font-size:1.08rem}
+@media (pointer:coarse){
+  #lab .move .iconbtn,#lab .evidenceTabs button,#lab .choice,.coachBar button,.coachLinks .textbtn,.textbtn.coachRetry{min-height:44px}
+  #lab .move .iconbtn{width:44px}
+  #lab select,#lab input,#lab textarea{font-size:16px}
+}
+@media (max-width:480px){
+  .coachBar{gap:0 7px;padding-bottom:3px}
+  .coachBar small{width:100%;padding:0 3px 5px}
+  .coachBar .textbtn{padding-left:3px}
+  .coachCopy{padding:12px 12px 6px}
+  .coachLinks{gap:0 10px}
+  #lab .move{flex-wrap:wrap;gap:6px}
+  #lab .move .grow{min-width:calc(100% - 40px)}
+  #lab .move .iconbtn:first-of-type{margin-left:auto}
+}
+@media (prefers-reduced-motion:no-preference){
+  body:not(.calm) .coachBar [data-act="hint"]:hover .avatar{transform:translateY(-2px) rotate(-5deg)}
+  body:not(.calm) .coachBar .avatar{transition:transform .26s ease}
+}
