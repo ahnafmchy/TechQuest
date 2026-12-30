@@ -1,26 +1,20 @@
-## TechQuest 5.0.0 · Your first ticket and the mobile lab
+## TechQuest 5.0.1 · One app, two downloads
 
-Start with a guided repair, study a worked example or jump into a simulated phone. Your progress stays in your browser.
+**[Open TechQuest in your browser](https://ahnafmchy.github.io/TechQuest/)** and try your first support ticket. Choose **I’m new to IT** for a guided start, or head straight to **Mobile academy** to troubleshoot a simulated phone.
 
-### Pick a download
+### Which file should I download?
 
-| Asset | Contents |
-| --- | --- |
-| **TechQuest-5.html** | Complete offline app. Save it in a permanent folder and open it in your browser. |
-| **TechQuest-5-Complete.zip** | The app, editable project, Pages build, tests, screenshots and optional local workshops. Extract it and open `dist/index.html`. |
+| Choose | What you get | How to start |
+| --- | --- | --- |
+| **TechQuest.html** | The full offline app with all 360 quests, 36 mobile lessons and the desktop and phone simulators. | Save the file to a permanent folder and open it in your browser. |
+| **TechQuest-Complete.zip** | The same app plus local workshops, editable source, guides, screenshots and tests. | Extract the ZIP. Open `TechQuest/dist/index.html` to play or `TechQuest/HANDBOOK.md` for workshop instructions. |
 
-Prefer to play online? Use **Open TechQuest in your browser** at the top of the repository README.
+**Most learners only need the HTML.** Some study assignments and the support assistant project ask you to run real programs outside the browser. For those steps, use the `workshops/` folder in the complete ZIP or GitHub’s source archive and Python 3.10 or newer. Workshop results stay separate from your in-app progress.
 
-### New in this release
+### What changed?
 
-- Work through six guided activities with 24 small actions, including a verified first repair.
-- Explore 36 Android, iOS and device management lessons with 108 interactive clues, 12 simulator screenshots and three expert project worksheets.
-- Solve 12 mobile tickets. Ask for a hint, try a change, test the result and download a sample handoff.
-- Look up unfamiliar terms without leaving the current task. Use the new learning summary for a tutor or a personal study log.
-- See a first-visit welcome, aligned sidebar labels and controls that adapt to narrow screens. Reduce motion or enlarge lesson text in Settings.
+This release gives the downloads shorter names and refreshes the README and screenshot gallery. The browser app is identical to the one in v5.0.0 and still displays version **5.0**. If you already have that app, you can keep using it. Previous download links still work.
 
-### Bring your progress
+### Taking progress with you
 
-In the old app, choose **Settings → Export progress** first. Save that JSON privately. Version 5 reads backup versions 1–5. Choose **Import progress** on the welcome screen or **Settings → Import backup** in the app. Import replaces the current profile. Verify your XP, notes and completed quests before retiring the old copy.
-
-The online app and a downloaded copy can have different saves. A Markdown learning summary cannot restore an account. Mobile and desktop workspaces are teaching simulations. They never enroll or change real devices. An unfinished mobile attempt resets when you reload, while completed tickets stay on your profile.
+Online and offline copies can have separate saves. Even moving or renaming an HTML file can change where the browser looks for progress. Before switching, use **Settings → Export progress** in your old copy. In the new copy, choose **Import progress** on the welcome screen or **Settings → Import backup**. Importing replaces the current profile. Keep your private JSON backup until you’ve checked your XP and completed quests.

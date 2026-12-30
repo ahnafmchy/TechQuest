@@ -1,20 +1,22 @@
 # Publish TechQuest
 
-This directory is ready to publish. The README is the project page. The working browser app is in `docs/index.html`. A GitHub Release provides two named downloads. Each has a different job.
+Use this guide to publish TechQuest for the first time or prepare the next release. The [README](README.md) helps learners choose a version. The [learner handbook](HANDBOOK.md) covers the app and local workshops.
+
+**Already maintaining the repository?** Start with [the checks](#1-prepare-a-clean-copy), follow the [existing repository steps](#existing-repository), then [package the downloads](#4-package-and-publish-the-downloads). Keep the existing Pages source if it already works.
 
 | Destination | Contents | What to check |
 | --- | --- | --- |
 | Repository | The contents of this directory on `main` | README, artwork, source, tests and guides appear at the right level. |
 | GitHub Pages | `main` → `/docs` | Opening the site launches the app directly. |
-| Releases | `v5.0.0` on the reviewed commit | Both the standalone HTML and complete ZIP are attached as assets. |
+| Releases | A new tag on the tested commit | `TechQuest.html` opens offline. `TechQuest-Complete.zip` adds workshops and source. |
 
 ## 1. Prepare a clean copy
 
-1. Keep the original `TechQuest-5.html` and `TechQuest-5-Complete.zip` together outside your repository. Extract a **working copy** of the ZIP into a different folder.
+1. Start from a clean checkout or extract a working copy of `TechQuest-Complete.zip`. Keep the original downloads and all new release assets outside the repository.
 2. Open the extracted folder containing this file. Check that `README.md`, `src`, `docs`, `dist` and `build.py` are beside it. Open `docs/index.html` in a browser and try **Start here**.
-3. Inspect the public author credit in `CREDITS.json`, the README links, screenshots and commit email. If publishing a fork, update repository and Pages URLs in the README. Keep attribution and any applicable license terms intact.
+3. Inspect the public author credit in `CREDITS.json`, the README links, screenshots and commit email. For a fork, update the repository and Pages URLs in the README and release notes. Keep attribution and any applicable license terms intact.
 4. Keep all study backups, reports, conversation exports, private handoff files, secrets and customer records outside the project. The ignored patterns only catch common names. Inspect the full change list before every commit.
-5. Optionally run `python3 -B verify.py` from this folder with Python 3.10+ and Node.js 18+. On Windows use `py -3 -B verify.py`. This also rebuilds both entry files. A prebuilt copy is included.
+5. For a release check, run `python3 -B verify.py` from this folder with Python 3.10+ and Node.js 18+. On Windows, use `py -3` in place of `python3` throughout the guide. The command rebuilds the two HTML copies and runs the regression tests. Learners can open the prebuilt app without either runtime.
 
 ## 2. Publish the repository
 
@@ -37,7 +39,10 @@ This directory is ready to publish. The README is the project page. The working 
 
 ### Existing repository
 
-Clone the existing project, fetch its latest changes, create a branch such as `release-5` and copy over the reviewed changes. Preserve the existing license, history, unrelated files and any domain configuration. Compare modified files before committing. Push the branch, create a pull request and merge after review. If Pages already publishes from a different source, check the impact before changing it. Never overwrite a published tag. If `v5.0.0` exists, choose a new tag and update the README links and release text first.
+1. Clone the project or pull the latest changes. Create a branch such as `release-5-0-1`. Keep the existing history, license files, domain settings and unrelated changes.
+2. Review the edits and run `python3 -B verify.py`. Include both generated HTML files if the app changed. Keep the image filenames and capitalization consistent with the README. Use a fictional profile for screenshots.
+3. Push the branch, open a pull request and merge after review. Check that the deployment uses the intended commit. Pull the merged branch into a clean checkout before packaging.
+4. Leave published tags and assets in place. For example, the original v5.0.0 links keep working because the shorter filenames start with v5.0.1. For future releases, choose a new tag and keep the asset names stable.
 
 ## 3. Enable GitHub Pages
 
@@ -50,18 +55,52 @@ Clone the existing project, fetch its latest changes, create a branch such as `r
 
 GitHub Pages serves the files over the web. Each visitor keeps a local browser profile. Never treat any Pages file as private. The app needs no backend, API token, custom domain or package install. Opening the URL requires a network connection. Use the standalone download for dependable offline access.
 
-## 4. Publish the downloads
+## 4. Package and publish the downloads
 
-1. Open **Releases** in the repository. Choose **Draft a new release** or the first-release option.
-2. Create tag `v5.0.0` on the commit that contains the tested build. Use **TechQuest 5.0.0 · Your first ticket and the mobile lab** for the title.
-3. Copy the contents of [RELEASE.md](RELEASE.md) into the description. If publishing the original kit, add the checksums from the separate publisher guide. Recompute hashes for any changed files.
-4. Attach the original `TechQuest-5.html` and `TechQuest-5-Complete.zip`. Wait for both uploads to finish. Check exact spelling. The automatic source archives are separate from these custom downloads.
-5. Save a draft. Check the tag, commit, text and both attachments. Leave pre-release unchecked and choose latest if appropriate. Click **Publish release** when ready.
-6. In a private window, test the README links. Open the downloaded HTML offline, unzip the complete kit, and verify its `dist/index.html` also opens. Test with a blank profile. Save a backup, import it on a different test origin and compare XP.
+### Build the two files
 
-## 5. Maintain the site
+Use a clean checkout of the commit you intend to tag. Run `python3 -B verify.py` and `git status --short`. If the tree changed, review the differences and commit any intended changes before continuing. Use a fresh output folder outside the repository so an earlier release stays intact.
 
-After editing, run `python3 -B verify.py` and commit **both** generated files with the source. Push to the configured publishing branch and check the deployment. Keep each release tied to one version. For a future release, update the README tag, filenames and notes before committing. Copy the tested `dist/index.html` under the chosen asset name. From a clean Git checkout, create the ZIP outside the repository with `git archive --format=zip --prefix=TechQuest/ --output=../TechQuest-NEW-Complete.zip HEAD`. Replace NEW with the version. Unzip and verify the result before attaching it.
+From the repository root, use Git and Python to package the committed files. Replace `v5.0.1` in both examples with your new tag when preparing a later release.
+
+```sh
+mkdir ../v5.0.1
+python3 -c "import shutil; shutil.copyfile('dist/index.html', '../v5.0.1/TechQuest.html')"
+git archive --format=zip --prefix=TechQuest/ --output=../v5.0.1/TechQuest-Complete.zip HEAD
+```
+
+Open the ZIP and check for `TechQuest/dist/index.html`, `TechQuest/HANDBOOK.md` and `TechQuest/workshops/`. To check that all three app copies match, start `python3` in the repository root and paste the following block. Save the two SHA-256 checksums for the release notes.
+
+```python
+from hashlib import sha256
+from pathlib import Path
+from zipfile import ZipFile
+
+out = Path('../v5.0.1')
+app = out / 'TechQuest.html'
+kit = out / 'TechQuest-Complete.zip'
+with ZipFile(kit) as archive:
+    bundled = archive.read('TechQuest/dist/index.html')
+
+assert app.read_bytes() == bundled == Path('docs/index.html').read_bytes()
+for file in (app, kit):
+    print(sha256(file.read_bytes()).hexdigest(), file.name)
+
+```
+
+If the check raises an error, resolve it before publishing. Enter `exit()` to return to the shell.
+
+### Publish the release
+
+1. Open **Releases → Draft a new release**. For this packaging update, create `v5.0.1` on the tested commit and use **TechQuest 5.0.1 · One app, two downloads** as the title. If the tag already exists, use a new version for any changes.
+2. Copy the body of [RELEASE.md](RELEASE.md) below its title into the description. Add the two checksums in a fenced code block. Recompute them whenever either file changes.
+3. Attach `TechQuest.html` and `TechQuest-Complete.zip`. Wait for both uploads. GitHub adds its own source ZIP and tarball, so there is no need to upload separate source archives.
+4. Save a draft and review the target commit, title, links and both filenames. For a stable release, leave **Pre-release** off and set it as the latest release. Select **Publish release**.
+5. Test each README download in a private window. Compare the downloaded checksums with the release notes. Open the HTML offline and the extracted app in a second location. Export a test profile, import it into a blank copy and compare the XP. Keep all test saves outside the repository.
+
+For links that should always serve the newest stable version, use `releases/latest/download/TechQuest.html` and `releases/latest/download/TechQuest-Complete.zip` after the repository URL. To point to one specific build, use `releases/download/v5.0.1/` followed by its asset name. Check both new links and a previous release after publishing.
+
+## 5. Troubleshooting
 
 | Symptom | Check |
 | --- | --- |

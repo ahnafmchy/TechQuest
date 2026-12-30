@@ -18,10 +18,10 @@ The greeting stays at **Welcome** throughout your first visit. Open the app agai
 
 ## Start on any desktop
 
-1. Unzip the kit and put this folder somewhere permanent, such as Documents.
-2. Open **dist → index.html** in a modern browser. If you downloaded the standalone HTML, it contains the same app. Choose one copy for daily use.
+1. Choose one [download](README.md#downloads). Most learners can use **TechQuest.html**. Choose **TechQuest-Complete.zip** if you also want to edit the project or run the [local workshops](#real-local-workshops) on your computer.
+2. Save **TechQuest.html** in a permanent folder and open it in your browser. If you chose the ZIP, extract it and open **TechQuest → dist → index.html**. Both contain the same app.
 3. Pick a name, an avatar and a starting topic. Select the level that fits you and a daily XP goal. Experience points (XP) track practice. You can change these choices in **Settings**.
-4. On Home, choose **Study first**. Try the illustrated walkthrough. When you can explain the example in your own words, choose **Start quest**.
+4. On Home, choose **Begin together** for the guided tour or **Learning paths** to pick a lesson. Try the illustrated walkthrough before choosing **Start quest**.
 5. Open **Settings → Export progress** after the session. Save the JSON file outside this folder.
 
 Everything needed for the browser app is embedded, including the curriculum, searches, evaluation logic, artwork and typeface. No account, package installation, model, API key or internet connection is required. Online reference links are optional. Use the same file on Windows, macOS or Linux. On Android, open the downloaded HTML in a full browser with scripting and local storage enabled. Some file viewers and mobile browsers restrict local scripts, storage or downloads. Check that a test note survives a reload before relying on that setup. The optional command-line workshops are aimed at a desktop.
