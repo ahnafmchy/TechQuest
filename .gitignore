@@ -1,0 +1,25 @@
+.DS_Store
+Thumbs.db
+__pycache__/
+*.py[cod]
+.env
+.env.*
+.venv/
+.idea/
+.vscode/
+.openai/
+TechQuest-lab/
+TechQuest-*.json
+TechQuest-recovery-*.txt
+*.zip
+release/
+*.log
+**/.ipynb_checkpoints/
+# Learner exports and private conversation handoffs
+TechQuest-*.md
+TechQuest-ticket-*.txt
+TechQuest-Handoff*.html
+TechQuest-Publishing*.html
+conversations*.json
+chat.html
+
